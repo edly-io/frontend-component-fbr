@@ -3,6 +3,10 @@ import classNames from 'classnames';
 import { SearchableSelect, SelectOption } from '../SearchableSelect';
 import { ProgramInfo } from './types';
 
+const COURSE_HINT_ID = 'session-course-run-hint';
+const INSTRUCTOR_HINT_ID = 'session-instructor-hint';
+const INSTRUCTOR_ERROR_ID = 'session-instructor-error';
+
 interface SessionPickersProps {
   courseRunOptions: SelectOption[];
   courseRunsLoading: boolean;
@@ -58,9 +62,10 @@ const SessionPickers = ({
         loading={courseRunsLoading}
         required={isSessionType && !descriptionOnly}
         disabled={descriptionOnly}
+        describedBy={!descriptionOnly && programInfo?.name ? COURSE_HINT_ID : undefined}
       />
       {!descriptionOnly && programInfo?.name && (
-        <small className="text-muted d-block fbr-schedule-meeting__field-hint">
+        <small id={COURSE_HINT_ID} className="text-muted d-block fbr-schedule-meeting__field-hint">
           Only courses added to the <strong>{programInfo.name}</strong> program are shown.
         </small>
       )}
@@ -77,12 +82,17 @@ const SessionPickers = ({
         disabled={descriptionOnly || !canPickInstructors}
         required={isSessionType && !descriptionOnly}
         isInvalid={invalidInstructors || !!instructorLeaveError}
+        describedBy={[
+          instructorLeaveError && INSTRUCTOR_ERROR_ID,
+          !descriptionOnly && INSTRUCTOR_HINT_ID,
+        ].filter(Boolean).join(' ') || undefined}
       />
       {instructorLeaveError && (
-        <div className="fbr-schedule-meeting__leave-error">{instructorLeaveError}</div>
+        <div id={INSTRUCTOR_ERROR_ID} className="fbr-schedule-meeting__leave-error">{instructorLeaveError}</div>
       )}
       {!descriptionOnly && (
         <small
+          id={INSTRUCTOR_HINT_ID}
           className={classNames('text-muted d-block fbr-schedule-meeting__field-hint', {
             'fbr-schedule-meeting__field-hint--after-error': instructorLeaveError,
           })}

@@ -3,10 +3,11 @@ import React, {
 } from 'react';
 import classNames from 'classnames';
 import {
-  Alert, Button, Form, OverlayTrigger, Spinner, StandardModal, Tooltip,
+  Alert, Button, Form, Spinner, StandardModal, Tooltip,
 } from '@openedx/paragon';
 import { SelectOption } from '../SearchableSelect';
 import { DATEPICKER_TYPES, DatepickerControl } from '../DatepickerControl';
+import { DismissibleOverlay } from '../DismissibleOverlay';
 import { useCorrectSession, useCreateSession, useUpdateSession } from '../../data/sessions/hooks';
 import { Session } from '../../data/sessions/types';
 import { ApiRecord } from '../../data/types';
@@ -23,6 +24,10 @@ import { getInstructorLeaveError, getSchedulingWarning, validateScheduleForm } f
 import useScheduleMeetingOptions from './useScheduleMeetingOptions';
 import { ScheduleMeetingModalProps, ScheduleSession } from './types';
 import './ScheduleMeetingModal.scss';
+
+const ZOOM_HELP_ID = 'session-zoom-help';
+
+const RequiredMark = () => <span aria-hidden="true"> *</span>;
 
 const HTTP_CONFLICT = 409;
 const ZOOM_REGISTRANT_REJECTED = 'zoom_registrant_rejected';
@@ -80,7 +85,7 @@ const DateTimeGroup = ({
   name, date, time, onDateChange, onTimeChange, required, readonly, showRequiredMark, isDateInvalid, isTimeInvalid,
 }: DateTimeGroupProps) => (
   <Form.Group className="mb-3">
-    <Form.Label>{name} date and time {showRequiredMark && '*'}</Form.Label>
+    <Form.Label>{name} date and time{showRequiredMark && <RequiredMark />}</Form.Label>
     <div className="row g-2">
       <div className="col-7">
         <DatepickerControl
@@ -108,7 +113,7 @@ const DateTimeGroup = ({
 );
 
 const ZoomHelpText = ({ session }: { session: ScheduleSession | null }) => (
-  <Form.Text className="text-muted">
+  <Form.Text id={ZOOM_HELP_ID} className="text-muted">
     {session?.meeting_id && !session?.create_zoom_meeting ? (
       <>
         This session has a Zoom meeting created from a remote-attendance
@@ -442,8 +447,12 @@ const ScheduleMeetingModal = ({
             </Alert>
           )}
 
+          {!isPastSession && !descriptionOnly && (
+            <p className="small text-muted mb-3">Fields marked with * are required.</p>
+          )}
+
           <Form.Group className="mb-3">
-            <Form.Label>Title {!isPastSession && '*'}</Form.Label>
+            <Form.Label>Title{!isPastSession && <RequiredMark />}</Form.Label>
             <Form.Control
               type="text"
               name="title"
@@ -456,8 +465,8 @@ const ScheduleMeetingModal = ({
           </Form.Group>
 
           <Form.Group className="mb-3">
-            <Form.Label>Session Type *</Form.Label>
-            <OverlayTrigger
+            <Form.Label>Session Type<RequiredMark /></Form.Label>
+            <DismissibleOverlay
               placement="top"
               overlay={session ? (
                 <Tooltip id="session-type-locked-tip">
@@ -479,7 +488,7 @@ const ScheduleMeetingModal = ({
                   ))}
                 </Form.Control>
               </span>
-            </OverlayTrigger>
+            </DismissibleOverlay>
           </Form.Group>
 
           <SessionPickers
@@ -556,6 +565,7 @@ const ScheduleMeetingModal = ({
               checked={form.createZoomMeeting}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateForm({ createZoomMeeting: e.target.checked })}
               disabled={isPastSession || descriptionOnly || Boolean(session?.create_zoom_meeting)}
+              aria-describedby={ZOOM_HELP_ID}
             >
               Create Zoom meeting for this session
             </Form.Checkbox>

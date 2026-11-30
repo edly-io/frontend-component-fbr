@@ -37,7 +37,7 @@ const useClickOutside = (ref: React.RefObject<HTMLElement>, onOutside: () => voi
 const SearchableSelect = (props: SearchableSelectProps) => {
   const {
     id, label, options = [], value = null, multiple = false, placeholder = DEFAULT_PLACEHOLDER,
-    disabled = false, loading = false, required = false, isInvalid = false,
+    disabled = false, loading = false, required = false, isInvalid = false, describedBy,
   } = props;
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -153,6 +153,7 @@ const SearchableSelect = (props: SearchableSelectProps) => {
       : undefined,
     'aria-required': required || undefined,
     'aria-invalid': isInvalid || undefined,
+    'aria-describedby': describedBy || undefined,
   };
 
   const renderMultiInput = () => (
@@ -238,7 +239,7 @@ const SearchableSelect = (props: SearchableSelectProps) => {
   return (
     <Form.Group className="mb-3" controlId={id}>
       <Form.Label>
-        {label}{required && ' *'}
+        {label}{required && <span aria-hidden="true"> *</span>}
       </Form.Label>
       <div ref={containerRef} className="fbr-searchable-select">
         {isMulti ? renderMultiInput() : (

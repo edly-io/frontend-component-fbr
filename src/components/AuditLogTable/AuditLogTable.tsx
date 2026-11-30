@@ -5,6 +5,7 @@ import {
   Alert, DataTable, Pagination, Spinner,
 } from '@openedx/paragon';
 import { useAuditLogs } from '../../data/auditLogs/hooks';
+import { withSortableHeaders } from '../SortableHeader';
 import {
   ActionCell, ActorIdentity, ChangesCell, RecordCell, RecordTypeCell, TimestampCell,
 } from './AuditLogCells';
@@ -156,13 +157,13 @@ const AuditLogTable = ({
   const count = data?.count ?? 0;
   const pageCount = Math.ceil(count / PAGE_SIZE);
   const errorMessage = toErrorMessage(error as QueryError | null);
-  const columns = buildColumns({
+  const columns = withSortableHeaders(buildColumns({
     isPageLevel: !objectId,
     expandedBatches,
     onToggleBatch: (batchId) => setExpandedBatches((prev) => toggleInSet(prev, batchId)),
     onShowHistory: setHistoryEntry,
     onShowChanges: setChangesEntry,
-  });
+  }));
 
   return (
     <div className="audit-log">

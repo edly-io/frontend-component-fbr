@@ -1,9 +1,10 @@
 import React from 'react';
 import {
-  Badge, Button, Icon, OverlayTrigger, Tooltip,
+  Badge, Button, Icon, Tooltip,
 } from '@openedx/paragon';
 import { InfoOutline } from '@openedx/paragon/icons';
 import { getSessionTypeLabel } from '../../utils/format';
+import { DismissibleOverlay } from '../DismissibleOverlay';
 import { CalendarSession } from './types';
 
 const TOOLTIP = 'Session type.';
@@ -19,8 +20,7 @@ const SessionTypeBadge = ({ session, sessionTypeLabels }: SessionTypeBadgeProps)
   return (
     <span className="d-inline-flex align-items-center calendar-type-badge">
       <Badge variant="secondary">{label}</Badge>
-      <OverlayTrigger
-        trigger={['hover', 'focus']}
+      <DismissibleOverlay
         placement="top"
         overlay={<Tooltip id={`session-type-tip-${session.session_type || 'unknown'}`}>{TOOLTIP}</Tooltip>}
       >
@@ -31,7 +31,7 @@ const SessionTypeBadge = ({ session, sessionTypeLabels }: SessionTypeBadgeProps)
         >
           <Icon src={InfoOutline} className="text-muted" />
         </Button>
-      </OverlayTrigger>
+      </DismissibleOverlay>
     </span>
   );
 };

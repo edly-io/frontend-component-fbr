@@ -1,9 +1,10 @@
 import React from 'react';
 import classNames from 'classnames';
 import {
-  Form, OverlayTrigger, Tooltip,
+  Form, Tooltip,
 } from '@openedx/paragon';
 import { DatepickerControl } from '../DatepickerControl';
+import { DismissibleOverlay } from '../DismissibleOverlay';
 import {
   ALL_WEEK_DAYS, buildSummary, getMaxEndDate, getMonthWeekLabel, getWeekdayName, LAST_SAFE_MONTH_DAY,
   MAX_END_COUNT, MAX_END_MONTHS, MonthlyMode, RECURRENCE_TYPES, RecurrenceState, RecurrenceType,
@@ -36,13 +37,14 @@ const WeeklyDays = ({ recurrence, onChange }: SectionProps) => {
         {ALL_WEEK_DAYS.map((day) => {
           const selected = weeklyDays.includes(day.value);
           return (
-            <OverlayTrigger
+            <DismissibleOverlay
               key={day.value}
               placement="top"
               overlay={<Tooltip id={`day-tip-${day.value}`}>{day.fullName}</Tooltip>}
             >
               <button
                 type="button"
+                aria-label={day.fullName}
                 aria-pressed={selected}
                 onClick={() => toggleDay(day.value)}
                 className={classNames('fbr-schedule-meeting__weekday', {
@@ -51,7 +53,7 @@ const WeeklyDays = ({ recurrence, onChange }: SectionProps) => {
               >
                 {day.letter}
               </button>
-            </OverlayTrigger>
+            </DismissibleOverlay>
           );
         })}
       </div>

@@ -65,9 +65,15 @@ it('renders the label', () => {
   expect(screen.getByText('Fruit')).toBeInTheDocument();
 });
 
-it('appends * to label when required', () => {
+it('shows a * hidden from screen readers and marks the input required', () => {
   wrap({ required: true });
-  expect(screen.getByText('Fruit *')).toBeInTheDocument();
+  expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true');
+  expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveAttribute('aria-required', 'true');
+});
+
+it('links help text with describedBy', () => {
+  wrap({ describedBy: 'fruit-hint' });
+  expect(screen.getByRole('combobox').getAttribute('aria-describedby')).toContain('fruit-hint');
 });
 
 it('shows a dropdown when the input is focused', () => {

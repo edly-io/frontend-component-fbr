@@ -159,7 +159,7 @@ const LoadingStatus = () => (
   </div>
 );
 
-const SessionLeavesPanel = ({ programKey }: SessionLeavesPanelProps) => {
+const SessionLeavesPanel = ({ programKey, headingLevel = 3 }: SessionLeavesPanelProps) => {
   const isBelowLg = useIsBelowLg();
   const [pageIndex, setPageIndex] = useState(0);
   const [searchQ, setSearchQ] = useState('');
@@ -184,7 +184,7 @@ const SessionLeavesPanel = ({ programKey }: SessionLeavesPanelProps) => {
 
   return (
     <div>
-      <SectionHeading>Sessions &amp; Approved Leaves</SectionHeading>
+      <SectionHeading level={headingLevel}>Sessions &amp; Approved Leaves</SectionHeading>
       <SessionSearch value={searchQ} onChange={changeSearch} />
 
       {isError && <Alert variant="danger">{extractApiError(error, LOAD_ERROR_MESSAGE)}</Alert>}

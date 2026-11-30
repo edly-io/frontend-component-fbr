@@ -14,9 +14,11 @@ interface BaseProps {
   disabled?: boolean;
   /** Shows a spinner in the dropdown while options are fetching. */
   loading?: boolean;
-  /** Appends " *" to the label. */
+  /** Appends a visual "*" to the label (hidden from screen readers) and sets aria-required. */
   required?: boolean;
   isInvalid?: boolean;
+  /** Ids of help or error text to link to the input with aria-describedby. */
+  describedBy?: string;
 }
 
 export interface SingleSelectProps extends BaseProps {
