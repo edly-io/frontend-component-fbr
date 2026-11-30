@@ -208,7 +208,7 @@ const ProgramCalendarPage = ({ programKey }: { programKey: string }) => {
           />
         </div>
       ) : (
-        <main id="main-content" className="d-flex flex-column flex-grow-1">{renderContent()}</main>
+        <div id="main-content" className="d-flex flex-column flex-grow-1">{renderContent()}</div>
       )}
 
       {/* Schedule modal: admins get full edit; instructors get description-only edit */}

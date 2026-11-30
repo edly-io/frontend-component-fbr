@@ -1,9 +1,6 @@
 import React from 'react';
-import {
-  Avatar,
-  OverlayTrigger,
-  Popover,
-} from '@openedx/paragon';
+import { Avatar, Popover } from '@openedx/paragon';
+import { DismissibleOverlay } from '../DismissibleOverlay';
 import './UserIdentity.scss';
 import { RoleTone, UserIdentityProps, UserIdentitySize } from './types';
 
@@ -145,11 +142,10 @@ const UserIdentity = ({
   );
 
   return (
-    <OverlayTrigger
+    <DismissibleOverlay
       placement="auto"
       delay={{ show: 250, hide: 120 }}
       overlay={hoverCard}
-      trigger={['hover', 'focus']}
     >
       {/*
         tabIndex is required here (not just decorative) so keyboard users can
@@ -161,7 +157,7 @@ const UserIdentity = ({
       <div className="user-identity__hover-trigger" tabIndex={0} role="group" aria-labelledby={nameId}>
         {identity}
       </div>
-    </OverlayTrigger>
+    </DismissibleOverlay>
   );
 };
 

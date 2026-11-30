@@ -252,8 +252,8 @@ describe('create mode — recurring', () => {
     await fillRequiredFields(); // Monday start seeds [2]
     toggleRecurring();
     // Add Friday (6) then Wednesday (4) — out of order on purpose.
-    fireEvent.click(screen.getByRole('button', { name: 'F' }));
-    fireEvent.click(screen.getByRole('button', { name: 'W' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Friday' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Wednesday' }));
     submitCreate();
 
     await waitFor(() => expect(mockedCreateSession).toHaveBeenCalledTimes(1));
@@ -325,7 +325,7 @@ describe('recurrence validation', () => {
     wrap();
     await fillRequiredFields();
     toggleRecurring();
-    fireEvent.click(screen.getByRole('button', { name: 'M' })); // deselect the seeded Monday
+    fireEvent.click(screen.getByRole('button', { name: 'Monday' })); // deselect the seeded Monday
     submitCreate();
 
     await waitFor(() => expect(screen.getByText('Select at least one weekday')).toBeInTheDocument());

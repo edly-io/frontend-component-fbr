@@ -1,0 +1,16 @@
+.fbr-sortable-header {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+
+  &:focus-visible {
+    border-radius: .125rem;
+    outline: 2px solid var(--pgn-color-primary-500, #0A3055);
+    outline-offset: 2px;
+  }
+}

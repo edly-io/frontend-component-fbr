@@ -89,7 +89,7 @@ const AuditLogFilters = ({
       <DateField id={DATE_FROM_ID} label="From" value={dateFrom} onChange={onDateFromChange} />
       <DateField id={DATE_TO_ID} label="To" value={dateTo} minDate={dateFrom || undefined} onChange={onDateToChange} />
     </div>
-    <span className="audit-log__count">
+    <span className="audit-log__count" role="status">
       {count} result{count !== 1 ? 's' : ''}
     </span>
     {hasActiveFilters && (

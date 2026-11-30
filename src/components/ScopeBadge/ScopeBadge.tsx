@@ -1,8 +1,9 @@
 import React from 'react';
 import {
-  Badge, OverlayTrigger, Tooltip, Icon,
+  Badge, Tooltip, Icon,
 } from '@openedx/paragon';
 import { InfoOutline } from '@openedx/paragon/icons';
+import { DismissibleOverlay } from '../DismissibleOverlay';
 import { ScopeBadgeProps, SessionScope } from './types';
 import './ScopeBadge.scss';
 
@@ -36,15 +37,14 @@ const ScopeBadge = ({ scope }: ScopeBadgeProps) => {
   return (
     <span className="fbr-scope-badge">
       <Badge variant={definition.variant}>{definition.label}</Badge>
-      <OverlayTrigger
-        trigger={['hover', 'focus']}
+      <DismissibleOverlay
         placement="top"
         overlay={<Tooltip id={`scope-tip-${scope}`}>{definition.tooltip}</Tooltip>}
       >
         <button type="button" aria-label={definition.tooltip} className="fbr-scope-badge__info">
           <Icon src={InfoOutline} className="fbr-scope-badge__icon" />
         </button>
-      </OverlayTrigger>
+      </DismissibleOverlay>
     </span>
   );
 };

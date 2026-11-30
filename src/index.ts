@@ -12,6 +12,8 @@ export * from './components/ScopeBadge';
 export * from './components/InstructingBadge';
 export * from './components/RequestDetailCell';
 export * from './components/SessionLeavesPanel';
+export * from './components/DismissibleOverlay';
+export * from './components/SortableHeader';
 export * from './hooks';
 export * from './data';
 export * from './utils';
